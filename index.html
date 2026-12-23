@@ -543,7 +543,6 @@ footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
     </div>
     <div class="cta-row">
       <a class="cta-btn" id="sheetChat" href="https://pf.kakao.com/_XbxoDX/chat" target="_blank" rel="noopener">1:1 문의하기 (카카오톡)</a>
-      <a class="cta-subtle" id="sheetLink" href="https://m.bunjang.co.kr/shops/9039085/products" target="_blank" rel="noopener">번개장터 원본 보기</a>
     </div>
   </div>
 </div>
@@ -653,7 +652,6 @@ function openSheet(id) {
 
   document.getElementById("sheetDesc").textContent = item.desc || "등록된 상품 설명이 없습니다.";
 
-  document.getElementById("sheetLink").href = item.url;
   backdrop.classList.add("open");
   backdrop.setAttribute("aria-hidden", "false");
 }
