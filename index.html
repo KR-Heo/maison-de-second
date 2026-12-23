@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>메종 드 세컨드</title>
+<style>
+/*
+  Three physical concepts considered:
+  1. Parisian Marais archive salon (warm limestone #F5F1EA ground, antique brass #9A7B4F hairline rules, deep espresso-noir #1A1614 ink)
+  2. Midnight velvet vault tray (charcoal velvet, champagne numerals)
+  3. Crisp chalk lookbook spread (pure white paper, bold black serif)
+
+  Chosen: Parisian Marais archive salon — crafted for "메종 드 세컨드 (MAISON DE SECOND)",
+  evoking quiet, authenticated second-chapter luxury with warm stone texture and refined bronze trim.
+*/
+:root {
+  --bg: #F5F1EA;
+  --surface: #FDFBF7;
+  --surface-soft: #ECE5DA;
+  --ink: #1A1614;
+  --muted: #6E6257;
+  --line: rgba(26, 22, 20, 0.11);
+  --accent: #9A7B4F;
+  --accent-bg: #EFE6D8;
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141210;
+    --surface: #1F1C19;
+    --surface-soft: #2A2521;
+    --ink: #F5F1EB;
+    --muted: #B0A69B;
+    --line: rgba(245, 241, 235, 0.12);
+    --accent: #D2B48C;
+    --accent-bg: #2E261E;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  padding: 0 0 calc(36px + env(safe-area-inset-bottom));
+}
+
+.wrap {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 20px 14px 0;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.count-pill {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface-soft);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.welcome-note {
+  margin-top: 12px;
+  padding: 11px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12.5px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.welcome-note strong { color: var(--accent); }
+
+.controls {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-box { flex: 1; min-width: 0; }
+.search-box input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0 13px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.search-box input:focus { border-color: var(--accent); }
+
+.sort-select {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.brand-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.brand-bar::-webkit-scrollbar { display: none; }
+
+.bchip {
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bchip.active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+@media (min-width: 700px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.card:active { transform: scale(0.98); }
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cat-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.9);
+  color: #1A1614;
+}
+
+.meta {
+  padding: 10px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.item-brand {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.item-name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.64em;
+}
+
+.item-price {
+  margin-top: 2px;
+  font-size: 14.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  margin-top: 26px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
+footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 13, 11, 0.56);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 40;
+}
+.backdrop.open { display: flex; }
+
+.sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 14px 18px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+@media (min-width: 700px) {
+  .backdrop { align-items: center; }
+  .sheet { border-radius: 22px; }
+}
+
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.close-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sheet-hero {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 320px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.sheet-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sheet-brand { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; }
+.sheet-title { margin: 2px 0 0; font-size: 19px; font-weight: 700; line-height: 1.3; }
+.sheet-price { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 6px; }
+.sheet-meta { font-size: 12.5px; color: var(--muted); }
+
+.cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cta-btn {
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--surface);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-sub {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+.sheet-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--surface-soft);
+  border-radius: 12px;
+}
+.sheet-specs div {
+  display: flex;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.sheet-specs b {
+  flex: 0 0 60px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sheet-desc-head {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sheet-desc {
+  margin: 0;
+  padding: 12px 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.cta-subtle {
+  align-self: center;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  display: inline-flex;
+  align-items: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <h1 class="brand">MAISON DE SECOND</h1>
+      <span class="count-pill" id="countPill">판매중 70개</span>
+    </div>
+    <p class="sub">메종 드 세컨드 · 명품에게도 두 번째 집이 필요합니다.</p>
+  </header>
+
+  <div class="welcome-note" style="flex-direction:column;align-items:flex-start;gap:6px;line-height:1.5;">
+    <span style="font-size:12.5px;color:var(--ink);">좋은 물건은 시간이 지나도 가치가 바래지 않습니다. 신뢰와 정직을 바탕으로 한 점 한 점에 책임을 다합니다.</span>
+    <span style="font-size:12px;color:var(--muted);"><strong>✔️ 철저한 검수</strong> · <strong>✔️ 솔직한 상태 안내</strong> · <strong>✔️ 합리적인 가격</strong></span>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="브랜드·상품명 검색 (예: 샤넬, 디올, 새들백)">
+      </div>
+      <select class="sort-select" id="sortSelect" aria-label="정렬">
+        <option value="latest">최신순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="전체" type="button">전체</button>
+      <button class="tab" data-cat="가방" type="button">가방</button>
+      <button class="tab" data-cat="지갑" type="button">지갑</button>
+      <button class="tab" data-cat="의류" type="button">의류</button>
+      <button class="tab" data-cat="시계·주얼리" type="button">시계·주얼리</button>
+      <button class="tab" data-cat="신발" type="button">신발</button>
+      <button class="tab" data-cat="잡화" type="button">잡화</button>
+    </div>
+    <div class="brand-bar" id="brandBar"></div>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <strong>MAISON DE SECOND · 메종de세컨드</strong><br>
+    번개장터 공개 상품 70점 기준 (2026-12-23 동기화 · 상품 설명 포함 · 이전 판매완료 건 제외)<br>
+    <a href="https://m.bunjang.co.kr/shops/9039085/products" target="_blank" rel="noopener">번개장터 상점 바로가기 →</a>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-top">
+      <span class="badge" id="sheetCat"></span>
+      <button class="close-btn" id="closeBtn" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="sheet-hero"><img id="sheetImg" src="" alt=""></div>
+    <div>
+      <div class="sheet-brand" id="sheetBrand"></div>
+      <h2 class="sheet-title" id="sheetTitle"></h2>
+      <div class="sheet-price" id="sheetPrice"></div>
+      <div class="sheet-meta" id="sheetMeta"></div>
+    </div>
+    <div class="sheet-specs" id="sheetSpecs"></div>
+    <div>
+      <p class="sheet-desc-head">상품 설명</p>
+      <p class="sheet-desc" id="sheetDesc"></p>
+    </div>
+    <div class="cta-row">
+      <a class="cta-btn" id="sheetChat" href="https://pf.kakao.com/_XbxoDX/chat" target="_blank" rel="noopener">1:1 문의하기 (카카오톡)</a>
+      <a class="cta-subtle" id="sheetLink" href="https://m.bunjang.co.kr/shops/9039085/products" target="_blank" rel="noopener">번개장터 원본 보기</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const ITEMS = [{"id": "459892192", "idx": 0, "brand": "CHANEL", "cat": "가방", "name": "샤넬 캐이버 카프스킨 플랩 체인백", "price": 5400000, "ago": "1일 전", "img": "img/459892192.jpg", "url": "https://m.bunjang.co.kr/products/459892192", "desc": "제품명 : 샤넬 캐이버 카프스킨 플랩 체인백\n\n판매 가격 : 5,400,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 & 금장 컬러 / 박스 + 더스트 + 인보이스 + 영수증 + 택 구성 제품입니다.\n2022년 9월 4일 구매 내장칩 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n내부 씰도 제거하지 않은 상태입니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "460155383", "idx": 1, "brand": "DAMIANI", "cat": "시계·주얼리", "name": "다미아니 벨에포크 아이스버그 목걸이", "price": 10000000, "ago": "1일 전", "img": "img/460155383.jpg", "url": "https://m.bunjang.co.kr/products/460155383", "desc": "제품명 : 다미아니 벨에포크 아이스버그 목걸이\n\n판매 가격 : 10,000,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : L\n\n제품 설명 : 아이스버그 컬러 / 박스 + 속주머니 + 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "L", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462886442", "idx": 2, "brand": "LOUIS VUITTON", "cat": "의류", "name": "루이비통 풀모노그램 맨투맨", "price": 1030000, "ago": "1일 전", "img": "img/462886442.jpg", "url": "https://m.bunjang.co.kr/products/462886442", "desc": "제품명 : 루이비통 풀모노그램 맨투맨\n\n판매 가격 : 1,030,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : M (98)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "M(공용)", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462887965", "idx": 3, "brand": "CARTIER", "cat": "시계·주얼리", "name": "까르띠에 시계 탱크 머스트 풀파베", "price": 7900000, "ago": "2일 전", "img": "img/462887965.jpg", "url": "https://m.bunjang.co.kr/products/462887965", "desc": "제품명 : 까르띠에 탱크 머스트 풀파베 \n\n판매 가격 : 7,900,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : S\n\n제품 설명 : 블랙 & 실버 컬러 / 박스 + 더스트 + 게런티카드 + 정품 감정서 구성 제품입니다.\n2025년 10월 3일구매 제품입니다.\n구매후 실착 횟수 3회미만 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462886994", "idx": 4, "brand": "CELINE", "cat": "잡화", "name": "셀린느 트리옹프 볼캡", "price": 500000, "ago": "2일 전", "img": "img/462886994.jpg", "url": "https://m.bunjang.co.kr/products/462886994", "desc": "제품명 : 셀린느 트리옹프 볼캡\n\n판매 가격 : 500,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : M\n\n제품 설명 : 블랙 컬러 / 박스 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "M", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462885430", "idx": 5, "brand": "SAINT LAURENT", "cat": "가방", "name": "입생로랑 카바스백", "price": 800000, "ago": "2일 전", "img": "img/462885430.jpg", "url": "https://m.bunjang.co.kr/products/462885430", "desc": "제품명 : 입생로랑 카바스백\n\n판매 가격 : 800,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : BABY (26 × 19 × 12.5cm)\n\n제품 설명 : 블랙 컬러 / 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "BABY (26 × 19 × 12.5cm)", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462884933", "idx": 6, "brand": "MIU MIU", "cat": "가방", "name": "미우미우 마틀라쎄 파우치", "price": 480000, "ago": "2일 전", "img": "img/462884933.jpg", "url": "https://m.bunjang.co.kr/products/462884933", "desc": "제품명 : 미우미우 마틀라쎄 파우치\n\n판매 가격 : 480,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 더스트 + 택 + 감정서 구성 제품입니다.\n구매후 보관만 한 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462884268", "idx": 7, "brand": "PRADA", "cat": "가방", "name": "프라다 리나일론 테수토 메신저백", "price": 1500000, "ago": "2일 전", "img": "img/462884268.jpg", "url": "https://m.bunjang.co.kr/products/462884268", "desc": "제품명 : 프라다 리나일론 테수토 메신저백\n\n판매 가격 : 1,500,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 더스트 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "경상남도 김해시 내외동"}, {"id": "462883574", "idx": 8, "brand": "PRADA", "cat": "가방", "name": "프라다 리나일론 파우치백", "price": 1200000, "ago": "2일 전", "img": "img/462883574.jpg", "url": "https://m.bunjang.co.kr/products/462883574", "desc": "제품명 : 프라다 리나일론 파우치백\n\n판매 가격 : 1,200,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 감정서 구성 제품입니다.\n2026년 5월 22일 구매제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462882700", "idx": 9, "brand": "BALENCIAGA", "cat": "가방", "name": "구찌 X 발렌시아가 해커프로젝트 재키백", "price": 1400000, "ago": "2일 전", "img": "img/462882700.jpg", "url": "https://m.bunjang.co.kr/products/462882700", "desc": "제품명 : 구찌 X 발렌시아가 해커프로젝트 재키백\n\n판매 가격 : 1,400,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : S\n\n제품 설명 : 베이지 컬러 / 더스트 + 택 + 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462881858", "idx": 10, "brand": "CELINE", "cat": "가방", "name": "셀린느 카바스백", "price": 1000000, "ago": "2일 전", "img": "img/462881858.jpg", "url": "https://m.bunjang.co.kr/products/462881858", "desc": "제품명 : 셀린느 카바스백\n\n판매 가격 : 1,000,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : S\n\n제품 설명 : 탄 컬러 / 이너백 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462881221", "idx": 11, "brand": "SAINT LAURENT", "cat": "가방", "name": "입생로랑 케이트 테슬 체인백", "price": 1200000, "ago": "2일 전", "img": "img/462881221.jpg", "url": "https://m.bunjang.co.kr/products/462881221", "desc": "제품명 : 입생로랑 케이트 테슬 체인백\n\n판매 가격 : 1,200,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : S\n\n제품 설명 : 블랙 & 골드 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462880093", "idx": 12, "brand": "THOM BROWNE", "cat": "의류", "name": "톰브라운 밀라노 스티치 니트", "price": 580000, "ago": "2일 전", "img": "img/462880093.jpg", "url": "https://m.bunjang.co.kr/products/462880093", "desc": "제품명 : 톰브라운 밀라노 스티치 니트\n\n판매 가격 : 580,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 3 (103-105)\n\n제품 설명 : 화이트 컬러 / 본품 구성 제품입니다.\n백화점판 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "3 (103-105)", "ship": "무료배송", "trade": ""}, {"id": "462879443", "idx": 13, "brand": "STONE ISLAND", "cat": "의류", "name": "스톤아일랜드 집업", "price": 290000, "ago": "2일 전", "img": "img/462879443.jpg", "url": "https://m.bunjang.co.kr/products/462879443", "desc": "제품명 : 스톤아일랜드 집업\n\n판매 가격 : 290,000 ￦\n\n제품 상태 : C (중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n제품 사이즈 : L (100-103)\n\n제품 설명 : 화이트 컬러 / 본품 구성 제품입니다.\n명품세탁 완료했으며, 사진처럼 사용감 다분합니다.\n저렴한 맛으로 편하게 입으실분 추천드립니다.\n백화점판 제품입니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 많음", "size": "L (100-103)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462878831", "idx": 14, "brand": "THOM BROWNE", "cat": "가방", "name": "톰브라운 백삼선 맨투맨", "price": 270000, "ago": "2일 전", "img": "img/462878831.jpg", "url": "https://m.bunjang.co.kr/products/462878831", "desc": "제품명 : 톰브라운 백삼선 맨투맨\n\n판매 가격 : 270,000 ￦\n\n제품 상태 : C (중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n제품 사이즈 : 4 (105)\n\n제품 설명 : 화이트 컬러 / 본품 구성 제품입니다.\n명품세탁 완료했으며, 사진처럼 사용감 다분합니다.\n저렴한 맛으로 편하게 입으실분 추천드립니다.\n사이즈탭,목탭 상태 좋고, 여분단추 존재하며, 백화점판 제품입니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 많음", "size": "4 (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462877994", "idx": 15, "brand": "BALENCIAGA", "cat": "가방", "name": "발렌시아가 백로고 셔츠", "price": 380000, "ago": "2일 전", "img": "img/462877994.jpg", "url": "https://m.bunjang.co.kr/products/462877994", "desc": "제품명 : 발렌시아가 백로고 셔츠\n\n판매 가격 : 380,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : 37 (105)\n\n제품 설명 : 데님 컬러 / 본품 구성 제품입니다.\n백화점판 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "37 (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462877192", "idx": 16, "brand": "BALENCIAGA", "cat": "의류", "name": "발렌시아가 멀티로고 청자켓", "price": 620000, "ago": "2일 전", "img": "img/462877192.jpg", "url": "https://m.bunjang.co.kr/products/462877192", "desc": "제품명 : 발렌시아가 멀티로고 청자켓\n\n판매 가격 : 620,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 34 (103)\n\n제품 설명 : 데님 컬러 / 본품 구성 제품입니다.\n백화점판 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "34 (103)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462876805", "idx": 17, "brand": "THOM BROWNE", "cat": "의류", "name": "톰브라운 사선완장 맨투맨", "price": 370000, "ago": "2일 전", "img": "img/462876805.jpg", "url": "https://m.bunjang.co.kr/products/462876805", "desc": "제품명 : 톰브라운 사선완장 맨투맨\n\n판매 가격 : 370,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : 4 (105)\n\n제품 설명 : 그레이 컬러 / 본품 구성 제품입니다.\n백화점판 제품입니다. 여분단추 존재합니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "4 (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462875757", "idx": 18, "brand": "GOYARD", "cat": "가방", "name": "고야드 쁘띠플로 버킷백", "price": 2300000, "ago": "2일 전", "img": "img/462875757.jpg", "url": "https://m.bunjang.co.kr/products/462875757", "desc": "제품명 : 고야드 쁘띠플로 버킷백\n\n판매 가격 : 2,300,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 그린 컬러 / 더스트 + 택 + 인보이스 구성 제품입니다.\n내부 오염 미세하게 존재하는거 제외하고\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462841938", "idx": 19, "brand": "HERMES", "cat": "가방", "name": "에르메스 에블린 16 (Z)", "price": 3400000, "ago": "2일 전", "img": "img/462841938.jpg", "url": "https://m.bunjang.co.kr/products/462841938", "desc": "제품명 : 에르메스 에블린 16 (Z)\n\n판매 가격 : 3,400,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : MINI (16)\n\n제품 설명 : 블랙+금장 컬러 / 박스 + 더스트 + 사몰가 이너백 + 사제 유진모피 구성 제품입니다.\n2022년 9월 6일 구매내역 존재하며, Z각인 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "MINI (16)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "462840916", "idx": 20, "brand": "HERMES", "cat": "신발", "name": "에르메스 켈리 잭슨 샌들", "price": 1500000, "ago": "2일 전", "img": "img/462840916.jpg", "url": "https://m.bunjang.co.kr/products/462840916", "desc": "제품명 : 에르메스 켈리 잭슨 샌들\n\n판매 가격 : 1,500,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 41.5 (265)\n\n제품 설명 : 블랙 & 브라운 컬러 / 박스 + 더스트 + 인보이스 + 영수증 구성 제품입니다.\n2025년 6월 3일 구매제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n사진 확인하시면 아실 수 있듯이 씰도 제거하지 않았습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "41.5 (265)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459897271", "idx": 21, "brand": "GUCCI", "cat": "가방", "name": "구찌 GG 마몽 버킷백", "price": 535000, "ago": "3일 전", "img": "img/459897271.jpg", "url": "https://m.bunjang.co.kr/products/459897271", "desc": "제품명 : 구찌 GG 마몽 버킷백\n\n판매 가격 : 535,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : MINI\n\n제품 설명 : 그린 컬러 / 택 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "MINI", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459902802", "idx": 22, "brand": "VAN CLEEF & ARPELS", "cat": "시계·주얼리", "name": "반클리프 앤 아펠 오닉스 목걸이", "price": 3400000, "ago": "3일 전", "img": "img/459902802.jpg", "url": "https://m.bunjang.co.kr/products/459902802", "desc": "제품명 : 반클리프 앤 아펠 오닉스 목걸이\n\n판매 가격 : 3,400,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : VINTAGE\n\n제품 설명 : 블랙 & 골드 컬러 / 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "VINTAGE", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459901537", "idx": 23, "brand": "VAN CLEEF & ARPELS", "cat": "시계·주얼리", "name": "반클리프 앤 아펠 목걸이", "price": 5050000, "ago": "3일 전", "img": "img/459901537.jpg", "url": "https://m.bunjang.co.kr/products/459901537", "desc": "제품명 : 반클리프 앤 아펠 목걸이\n\n판매 가격 : 5,050,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : SWEET\n\n제품 설명 : 화이트 골드 컬러 / 박스 + 쇼핑백 + 인보이스 + 영수증 등 구성입니다.\n5cm줄연장, 총 45cm 제품입니다.\n2025년 8월 3일 구매 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "SWEET", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459879416", "idx": 24, "brand": "MONCLER", "cat": "의류", "name": "몽클레어 마야 숏패딩", "price": 1800000, "ago": "4일 전", "img": "img/459879416.jpg", "url": "https://m.bunjang.co.kr/products/459879416", "desc": "제품명 : 몽클레어 마야 숏패딩\n\n판매 가격 : 1,800,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 3 (103)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "3 (103)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459890226", "idx": 25, "brand": "BALENCIAGA", "cat": "가방", "name": "발렌시아가 르 카골 숄더백", "price": 2500000, "ago": "6일 전", "img": "img/459890226.jpg", "url": "https://m.bunjang.co.kr/products/459890226", "desc": "제품명 : 발렌시아가 르 카골 숄더백\n\n판매 가격 : 2,500,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : S\n\n제품 설명 : 블랙 컬러 / 더스트 + 택 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459889208", "idx": 26, "brand": "THOM BROWNE", "cat": "의류", "name": "톰브라운 사선완장 가죽자켓", "price": 2000000, "ago": "6일 전", "img": "img/459889208.jpg", "url": "https://m.bunjang.co.kr/products/459889208", "desc": "제품명 : 톰브라운 사선완장 가죽자켓\n\n판매 가격 : 2,000,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : 3 (103)\n\n제품 설명 : 카키 컬러 / 여분단추 구성 제품입니다.\n정가 600만원가량 제품입니다.\n아울렛이나 타플랫폼 풀리지도 않은 모델입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "3 (103)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459900938", "idx": 27, "brand": "LOUIS VUITTON", "cat": "가방", "name": "루이비통 이클립스 클러치 박스 크로스백", "price": 5050000, "ago": "10일 전", "img": "img/459900938.jpg", "url": "https://m.bunjang.co.kr/products/459900938", "desc": "제품명 : 루이비통 이클립스 클러치 박스 크로스백\n\n판매 가격 : 5,050,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS\n\n제품 설명 : 블랙 컬러 / 박스 + 더스트 + 영수증 구성 제품입니다.\n정가 1000만원 넘어가는 고가 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459899900", "idx": 28, "brand": "LOUIS VUITTON", "cat": "가방", "name": "루이비통 토뤼옹 핸들 소프트 트렁크백", "price": 4850000, "ago": "10일 전", "img": "img/459899900.jpg", "url": "https://m.bunjang.co.kr/products/459899900", "desc": "제품명 : 루이비통 토뤼옹 핸들 소프트 트렁크백\n\n판매 가격 : 4,850,000 ￦\n\n제품 상태 : N (미사용 새상품)\n\n제품 사이즈 : OS\n\n제품 설명 : 블랙 컬러 / 박스 + 더스트 + 택 + 커버끈 + 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "미사용 새상품", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459898994", "idx": 29, "brand": "LOUIS VUITTON", "cat": "가방", "name": "루이비통 이그조틱 엘리게이터 시티 스티머 토트 숄더백", "price": 12550000, "ago": "10일 전", "img": "img/459898994.jpg", "url": "https://m.bunjang.co.kr/products/459898994", "desc": "제품명 : 루이비통 이그조틱 엘리게이터 시티 스티머 토트 숄더백\n\n판매 가격 : 12,550,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : MINI\n\n제품 설명 : 핑크 컬러 / 박스 + 더스트 + 택 + 레인 프로텍트 + 키 + 감정서 등 사진상 보이는 모든 구성품 포함한 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "MINI", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459898203", "idx": 30, "brand": "HERMES", "cat": "잡화", "name": "에르메스 H로고 리버시블 벨트", "price": 755000, "ago": "10일 전", "img": "img/459898203.jpg", "url": "https://m.bunjang.co.kr/products/459898203", "desc": "제품명 : 에르메스 H로고 리버시블 벨트\n\n판매 가격 : 755,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : 95 (34-36)\n\n제품 설명 : 블랙 & 은장 컬러 / 박스 + 더스트 구성 제품입니다.\n2026년 8월 15일 크림 구매 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n4,5번째 사진 보시다시피 벨트 추가 펀칭 흔적 있으나,\n티도 안나고 사용하시는데 문제도 없습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "95 (34-36)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459897576", "idx": 31, "brand": "PRADA", "cat": "가방", "name": "프라다 테수토 나일론 체인백", "price": 775000, "ago": "10일 전", "img": "img/459897576.jpg", "url": "https://m.bunjang.co.kr/products/459897576", "desc": "제품명 : 프라다 테수토 나일론 체인백\n\n판매 가격 : 775,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 옐로우 컬러 / 택 + 게런티카드 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459896903", "idx": 32, "brand": "DIOR", "cat": "가방", "name": "디올 여성 새들백", "price": 1950000, "ago": "10일 전", "img": "img/459896903.jpg", "url": "https://m.bunjang.co.kr/products/459896903", "desc": "제품명 : 디올 여성 새들백\n\n판매 가격 : 1,950,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : M\n\n제품 설명 : 네이비 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "M", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459896284", "idx": 33, "brand": "DIOR", "cat": "가방", "name": "디올 오블리크 여성 새들백 + 스트랩", "price": 3850000, "ago": "10일 전", "img": "img/459896284.jpg", "url": "https://m.bunjang.co.kr/products/459896284", "desc": "제품명 : 디올 오블리크 여성 새들백 + 스트랩\n\n판매 가격 : 3,850,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : M\n\n제품 설명 : 그레이 컬러 / 박스 + 더스트 + 인보이스 + 택 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "M", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459895852", "idx": 34, "brand": "PRADA", "cat": "가방", "name": "프라다 삼각로고 사피아노 브리프케이스", "price": 1550000, "ago": "10일 전", "img": "img/459895852.jpg", "url": "https://m.bunjang.co.kr/products/459895852", "desc": "제품명 : 프라다 삼각로고 사피아노 브리프케이스\n\n판매 가격 : 1,550,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459895499", "idx": 35, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 비지니스 카드홀더", "price": 485000, "ago": "10일 전", "img": "img/459895499.jpg", "url": "https://m.bunjang.co.kr/products/459895499", "desc": "제품명 : 디올 오블리크 비지니스 카드홀더\n\n판매 가격 : 485,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 베이지 컬러 / 박스 + 더스트 + 인보이스 구성 제품입니다.\n2023년 1월 17일 구매제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459893691", "idx": 36, "brand": "LOUIS VUITTON", "cat": "시계·주얼리", "name": "루이비통 에센셜 V 팔찌", "price": 335000, "ago": "10일 전", "img": "img/459893691.jpg", "url": "https://m.bunjang.co.kr/products/459893691", "desc": "제품명 : 루이비통 에센셜 V 팔찌\n\n판매 가격 : 335,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SZIE)\n\n제품 설명 : 실버 컬러 / 더스트 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SZIE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459893251", "idx": 37, "brand": "LOUIS VUITTON", "cat": "잡화", "name": "루이비통 LV 에어로그램 벨트", "price": 635000, "ago": "10일 전", "img": "img/459893251.jpg", "url": "https://m.bunjang.co.kr/products/459893251", "desc": "제품명 : 루이비통 LV 에어로그램 벨트\n\n판매 가격 : 635,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : 85 (34)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "85 (34)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459892688", "idx": 38, "brand": "CELINE", "cat": "시계·주얼리", "name": "셀린느 트리옹프 목걸이", "price": 675000, "ago": "10일 전", "img": "img/459892688.jpg", "url": "https://m.bunjang.co.kr/products/459892688", "desc": "제품명 : 셀린느 트리옹프 목걸이\n\n판매 가격 : 675,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 실버 컬러 / 박스 + 더스트 + 택 구성 제품입니다.\n2026년 10월 5일 구매 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459891735", "idx": 39, "brand": "HERMES", "cat": "신발", "name": "에르메스 켈리 잭슨 샌들", "price": 1500000, "ago": "10일 전", "img": "img/459891735.jpg", "url": "https://m.bunjang.co.kr/products/459891735", "desc": "제품명 : 에르메스 켈리 잭슨 샌들\n\n판매 가격 : 1,500,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 41.5 (265)\n\n제품 설명 : 블랙 & 브라운 컬러 / 박스 + 더스트 + 인보이스 + 영수증 구성 제품입니다.\n2025년 6월 3일 구매제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있으며, \n사진 확인하시면 아실 수 있듯이 씰도 제거하지 않았습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "41.5 (265)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459891054", "idx": 40, "brand": "HERMES", "cat": "가방", "name": "에르메스 에블린 16 (Z)", "price": 3350000, "ago": "10일 전", "img": "img/459891054.jpg", "url": "https://m.bunjang.co.kr/products/459891054", "desc": "제품명 : 에르메스 에블린 16 (Z)\n\n판매 가격 : 3,350,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : MINI (16)\n\n제품 설명 : 블랙+금장 컬러 / 박스 + 더스트 + 사몰가 이너백 + 사제 유진모피 구성 제품입니다.\n2022년 9월 6일 구매내역 존재하며, Z각인 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "MINI (16)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459890819", "idx": 41, "brand": "GOYARD", "cat": "가방", "name": "고야드 쁘띠플로 버킷백", "price": 2300000, "ago": "10일 전", "img": "img/459890819.jpg", "url": "https://m.bunjang.co.kr/products/459890819", "desc": "제품명 : 고야드 쁘띠플로 버킷백\n\n판매 가격 : 2,300,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 그린 컬러 / 더스트 + 택 + 인보이스 구성 제품입니다.\n내부 오염 미세하게 존재하는거 제외하고\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459888383", "idx": 42, "brand": "STONE ISLAND", "cat": "의류", "name": "스톤아일랜드 코튼 가디건", "price": 385000, "ago": "10일 전", "img": "img/459888383.jpg", "url": "https://m.bunjang.co.kr/products/459888383", "desc": "제품명 : 스톤아일랜드 코튼 가디건\n\n판매 가격 : 385,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : XL (105)\n\n제품 설명 : 블랙 컬러 / 여분단추 구성 제품입니다.\n명품세탁 완료된 제품이며, 2025년 구매 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "XL (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459887853", "idx": 43, "brand": "GOYARD", "cat": "지갑", "name": "고야드 생쉴피스 카드지갑", "price": 235000, "ago": "10일 전", "img": "img/459887853.jpg", "url": "https://m.bunjang.co.kr/products/459887853", "desc": "제품명 : 고야드 생쉴피스 카드지갑\n\n판매 가격 : 235,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459887413", "idx": 44, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 반지갑", "price": 550000, "ago": "10일 전", "img": "img/459887413.jpg", "url": "https://m.bunjang.co.kr/products/459887413", "desc": "제품명 : 디올 오블리크 반지갑\n\n판매 가격 : 550,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 베이지 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459887190", "idx": 45, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 몽테인 카드지갑", "price": 380000, "ago": "10일 전", "img": "img/459887190.jpg", "url": "https://m.bunjang.co.kr/products/459887190", "desc": "제품명 : 디올 오블리크 몽테인 카드지갑\n\n판매 가격 : 380,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 베이지 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459886992", "idx": 46, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 3단 카드지갑", "price": 380000, "ago": "10일 전", "img": "img/459886992.jpg", "url": "https://m.bunjang.co.kr/products/459886992", "desc": "제품명 : 디올 오블리크 3단 카드지갑\n\n판매 가격 : 380,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 베이지 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459885952", "idx": 47, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 새들 플랩 카드지갑", "price": 350000, "ago": "10일 전", "img": "img/459885952.jpg", "url": "https://m.bunjang.co.kr/products/459885952", "desc": "제품명 : 디올 오블리크 새들 플랩 카드지갑\n\n판매 가격 : 350,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 베이지 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459885396", "idx": 48, "brand": "HERMES", "cat": "신발", "name": "에르메스 주니어 샌들", "price": 1000000, "ago": "10일 전", "img": "img/459885396.jpg", "url": "https://m.bunjang.co.kr/products/459885396", "desc": "제품명 : 에르메스 주니어 샌들\n\n판매 가격 : 1,000,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 38.5 (245)\n\n제품 설명 : 누아 컬러 / 박스 + 더스트 + 인보이스 + 영수증 구성 제품입니다. \n2025년 5월 11일 구매제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "38.5 (245)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459884961", "idx": 49, "brand": "THOM BROWNE", "cat": "의류", "name": "톰브라운 아란케이블 니트", "price": 550000, "ago": "10일 전", "img": "img/459884961.jpg", "url": "https://m.bunjang.co.kr/products/459884961", "desc": "제품명 : 톰브라운 아란케이블 니트\n\n판매 가격 : 550,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 3 (100)\n\n제품 설명 : 네이비 컬러 / 여분단추 구성 제품입니다. \n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "3 (100)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459884530", "idx": 50, "brand": "PRADA", "cat": "의류", "name": "프라다 나일론 봄버 자켓", "price": 1500000, "ago": "10일 전", "img": "img/459884530.jpg", "url": "https://m.bunjang.co.kr/products/459884530", "desc": "제품명 : 프라다 나일론 봄버 자켓\n\n판매 가격 : 1,500,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 52 (105)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다. \n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "52 (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459883924", "idx": 51, "brand": "HERMES", "cat": "시계·주얼리", "name": "에르메스 클릭 샹달 뱅글 팔찌", "price": 730000, "ago": "10일 전", "img": "img/459883924.jpg", "url": "https://m.bunjang.co.kr/products/459883924", "desc": "제품명 : 에르메스 클릭 샹달 뱅글 팔찌\n\n판매 가격 : 730,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : PM\n\n제품 설명 : 로즈골드 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있지만,\n중고 팔찌라 자연스러운 사용감은 존재합니다.\n너무 예민하신분들은 구매 비추천 드립니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "PM", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459883317", "idx": 52, "brand": "LOUIS VUITTON", "cat": "시계·주얼리", "name": "루이비통 모자이크 씬 반지", "price": 380000, "ago": "10일 전", "img": "img/459883317.jpg", "url": "https://m.bunjang.co.kr/products/459883317", "desc": "제품명 : 루이비통 모자이크 씬 반지\n\n판매 가격 : 380,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : S (내경 약 16.5mm / 국내 11호 추천)\n\n제품 설명 : 블랙+금장 컬러 / 박스 + 더스트 + 택 + 영수증 구성 제품입니다.\n2024년 2월 19일 구매 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "S (내경 약 16.5mm / 국내 11호 추천)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459882784", "idx": 53, "brand": "BALENCIAGA", "cat": "가방", "name": "발렌시아가 르 카골 체인 숄더백", "price": 1100000, "ago": "10일 전", "img": "img/459882784.jpg", "url": "https://m.bunjang.co.kr/products/459882784", "desc": "제품명 : 발렌시아가 르 카골 체인 숄더백\n\n판매 가격 : 1,100,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : MINI\n\n제품 설명 : 블랙 컬러 / 더스트 + 택 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "MINI", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459882133", "idx": 54, "brand": "DIOR", "cat": "가방", "name": "디올 오블리크 트리플 새들 메신저백", "price": 2050000, "ago": "10일 전", "img": "img/459882133.jpg", "url": "https://m.bunjang.co.kr/products/459882133", "desc": "제품명 : 디올 오블리크 트리플 새들 메신저백\n\n판매 가격 : 2,050,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 박스 + 더스트 + 영수증 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459881558", "idx": 55, "brand": "CELINE", "cat": "가방", "name": "셀린느 풀코 백팩", "price": 1650000, "ago": "10일 전", "img": "img/459881558.jpg", "url": "https://m.bunjang.co.kr/products/459881558", "desc": "제품명 : 셀린느 풀코 백팩\n\n판매 가격 : 1,650,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : MINI\n\n제품 설명 : 블랙탄 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "MINI", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459880850", "idx": 56, "brand": "LOUIS VUITTON", "cat": "가방", "name": "루이비통 이클립스 포쉐트 보야주 클러치백", "price": 770000, "ago": "10일 전", "img": "img/459880850.jpg", "url": "https://m.bunjang.co.kr/products/459880850", "desc": "제품명 : 루이비통 이클립스 포쉐트 보야주 클러치백\n\n판매 가격 : 770,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS\n\n제품 설명 : 블랙 컬러 / 박스 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459880067", "idx": 57, "brand": "HERMES", "cat": "시계·주얼리", "name": "에르메스 클릭아슈 팔찌", "price": 680000, "ago": "10일 전", "img": "img/459880067.jpg", "url": "https://m.bunjang.co.kr/products/459880067", "desc": "제품명 : 에르메스 클릭아슈 팔찌\n\n판매 가격 : 680,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : T5\n\n제품 설명 : 블랙 & 그레이 컬러 / 박스 + 인보이스 + 택 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "T5", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459878717", "idx": 58, "brand": "THOM BROWNE", "cat": "의류", "name": "톰브라운 밀라노 스티치 암밴드 가디건", "price": 670000, "ago": "10일 전", "img": "img/459878717.jpg", "url": "https://m.bunjang.co.kr/products/459878717", "desc": "제품명 : 톰브라운 밀라노 스티치 암밴드 가디건\n\n판매 가격 : 670,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 4 (105)\n\n제품 설명 : 스카이 블루 컬러 / 본품 구성 제품입니다. \n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "4 (105)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459877999", "idx": 59, "brand": "LOUIS VUITTON", "cat": "지갑", "name": "루이비통 이클립스 오거나이저", "price": 450000, "ago": "10일 전", "img": "img/459877999.jpg", "url": "https://m.bunjang.co.kr/products/459877999", "desc": "제품명 : 루이비통 이클립스 오거나이저\n\n판매 가격 : 450,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다. \n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459877323", "idx": 60, "brand": "DIOR", "cat": "지갑", "name": "디올 오블리크 오거나이저", "price": 450000, "ago": "10일 전", "img": "img/459877323.jpg", "url": "https://m.bunjang.co.kr/products/459877323", "desc": "제품명 : 디올 오블리크 오거나이저\n\n판매 가격 : 450,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블랙 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459876767", "idx": 61, "brand": "LOUIS VUITTON", "cat": "가방", "name": "루이비통 선셋 포쉐트 보야주 클러치백", "price": 870000, "ago": "10일 전", "img": "img/459876767.jpg", "url": "https://m.bunjang.co.kr/products/459876767", "desc": "제품명 : 루이비통 선셋 포쉐트 보야주 클러치백\n\n판매 가격 : 870,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS\n\n제품 설명 : 선셋 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459876056", "idx": 62, "brand": "LOUIS VUITTON", "cat": "지갑", "name": "루이비통 이그조틱 패치워크 반지갑", "price": 2850000, "ago": "10일 전", "img": "img/459876056.jpg", "url": "https://m.bunjang.co.kr/products/459876056", "desc": "제품명 : 루이비통 이그조틱 패치워크 반지갑\n\n판매 가격 : 2,850,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS\n\n제품 설명 : 네이비&블랙 / 박스 + 더스트 + 택 + 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459875052", "idx": 63, "brand": "PRADA", "cat": "신발", "name": "프라다 삼각로고 다운타운 스니커즈", "price": 650000, "ago": "10일 전", "img": "img/459875052.jpg", "url": "https://m.bunjang.co.kr/products/459875052", "desc": "제품명 : 프라다 삼각로고 다운타운 스니커즈\n\n판매 가격 : 650,000 ￦\n\n제품 상태 : A (생활 사용감 정도 존재하는 제품)\n\n제품 사이즈 : 7 (260)\n\n제품 설명 : 화이트 컬러 / 박스 , 택 제품입니다. \n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "7 (260)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459874321", "idx": 64, "brand": "LOUIS VUITTON", "cat": "지갑", "name": "루이비통 그라데이션 반지갑", "price": 650000, "ago": "10일 전", "img": "img/459874321.jpg", "url": "https://m.bunjang.co.kr/products/459874321", "desc": "제품명 : 루이비통 그라데이션 반지갑\n\n판매 가격 : 650,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 블루 컬러 / 박스 + 더스트 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459873064", "idx": 65, "brand": "LOUIS VUITTON", "cat": "지갑", "name": "루이비통 에어로그램 반지갑", "price": 650000, "ago": "10일 전", "img": "img/459873064.jpg", "url": "https://m.bunjang.co.kr/products/459873064", "desc": "제품명 : 루이비통 에어로그램 반지갑\n\n판매 가격 : 650,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 카키 컬러 / 박스 + 감정서 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459872526", "idx": 66, "brand": "MONCLER", "cat": "의류", "name": "몽클레어 니트패딩", "price": 520000, "ago": "10일 전", "img": "img/459872526.jpg", "url": "https://m.bunjang.co.kr/products/459872526", "desc": "제품명 : 몽클레어 니트패딩\n\n판매 가격 : 520,000 ￦\n\n제품 상태 : A+ (사용감이 적은 제품)\n\n제품 사이즈 : 12Y (44)\n\n제품 설명 : 네이비 컬러 / 본품 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "12Y (44)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459871058", "idx": 67, "brand": "DIOR", "cat": "시계·주얼리", "name": "디올 클레어 디룬 진주 목걸이", "price": 500000, "ago": "10일 전", "img": "img/459871058.jpg", "url": "https://m.bunjang.co.kr/products/459871058", "desc": "제품명 : 디올 클레어 디룬 진주 목걸이\n\n판매 가격 : 500,000 ￦\n\n제품 상태 : B (중고티가 나는 제품 (미세 기스, 얼룩))\n\n제품 사이즈 : OS (ONE SIZE)\n\n제품 설명 : 골드 컬러 / 박스 + 더스트 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 적음", "size": "OS (ONE SIZE)", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459866984", "idx": 68, "brand": "DIOR", "cat": "가방", "name": "디올 CD 다이아 힛 더 로드 슬링백", "price": 2350000, "ago": "10일 전", "img": "img/459866984.jpg", "url": "https://m.bunjang.co.kr/products/459866984", "desc": "제품명 : 디올 CD 다이아 힛 더 로드 슬링백\n\n판매 가격 : 2,350,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : OS\n\n제품 설명 : 그레이 컬러 / 인보이스 구성 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "OS", "ship": "무료배송", "trade": "서울특별시 강동구 성내제3동"}, {"id": "459864233", "idx": 69, "brand": "CHANEL", "cat": "신발", "name": "[정품(선물가능)/37.5] 샤넬 CC로고 샤이니 스니커즈", "price": 1500000, "ago": "10일 전", "img": "img/459864233.jpg", "url": "https://m.bunjang.co.kr/products/459864233", "desc": "제품명 : 샤넬 CC로고 샤이니 스니커즈\n\n판매 가격 : 1,500,000 ￦\n\n제품 상태 : S (극미 중고 제품)\n\n제품 사이즈 : 37.5 (245)\n\n제품 설명 : 라이트 블루 & 화이트 컬러 / 박스, 더스트 등 마지막 사진에 있는 모든 구성품 포함한 제품입니다.\n2025 / 05 / 09 구매 제품입니다.\n1회작 극미중고 제품입니다.\n전체적으로 매우 좋은 컨디션 유지하고 있습니다.\n실측 문의 주시면 친절하게 안내 도와드리겠습니다.\n\n✔ 제품 등급표\nN : 미사용 새상품\nS : 극미 중고 제품\nA+ : 사용감이 적은 제품\nA : 생활 사용감 정도 존재하는 제품\nB : 중고티가 나는 제품 (미세 기스, 얼룩)\nC : 중고티가 많이 나는 제품 (다분한 기스, 얼룩)\n\n✔ 쿨거래 시 일정 금액 조정 가능합니다.\n\n안녕하세요. 방문해 주신 모든 분들 환영합니다.\n\n✔ 모든 상품 직접 검수 후 판매\n✔ 100% 정품만 취급 (자체 감정서 발급 가능)\n\n⚠️ 구매 전 유의사항\n\n✔ 중고거래 특성상 단순 변심에 의한 교환 및 환불은 불가합니다.\n(단, 미기재 하자 및 가품일 경우 제외)\n\n✔ 중고 제품 특성상 미세한 사용감이 있을 수 있습니다.\n예민하신 분들은 구매 전 문의 부탁드립니다.\n\n✔ 모든 제품은 아이폰 15 기기로 촬영한 보정 없는 실사입니다.", "cond": "사용감 없음", "size": "37.5 (245)", "ship": "무료배송", "trade": ""}];
+const won = n => n.toLocaleString("ko-KR") + "원";
+
+let activeCat = "전체";
+let activeBrand = "전체";
+let query = "";
+let sortBy = "latest";
+
+const grid = document.getElementById("grid");
+const countPill = document.getElementById("countPill");
+const backdrop = document.getElementById("backdrop");
+
+// Build top brand chips
+const brandCounts = {};
+ITEMS.forEach(i => { brandCounts[i.brand] = (brandCounts[i.brand] || 0) + 1; });
+const sortedBrands = Object.entries(brandCounts).sort((a,b) => b[1]-a[1]).map(x => x[0]);
+const brandBar = document.getElementById("brandBar");
+brandBar.innerHTML = [`전체`, ...sortedBrands].map((b, idx) =>
+  `<button type="button" class="bchip ${idx===0?'active':''}" data-brand="${b}">${b === '전체' ? '모든 브랜드' : b}</button>`
+).join("");
+
+brandBar.addEventListener("click", e => {
+  const btn = e.target.closest(".bchip");
+  if (!btn) return;
+  activeBrand = btn.dataset.brand;
+  brandBar.querySelectorAll(".bchip").forEach(c => c.classList.toggle("active", c === btn));
+  render();
+});
+
+function render() {
+  const q = query.trim().toLowerCase();
+  let list = ITEMS.filter(item => {
+    if (activeCat !== "전체" && item.cat !== activeCat) return false;
+    if (activeBrand !== "전체" && item.brand !== activeBrand) return false;
+    if (q) {
+      const hay = `${item.brand} ${item.name} ${item.cat}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortBy === "low") list = [...list].sort((a,b) => a.price - b.price);
+  else if (sortBy === "high") list = [...list].sort((a,b) => b.price - a.price);
+  else list = [...list].sort((a,b) => a.idx - b.idx);
+
+  countPill.textContent = `${list.length} / ${ITEMS.length}점`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty">조건에 맞는 상품이 없어요.</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(item => `
+    <button type="button" class="card" data-id="${item.id}">
+      <div class="thumb">
+        <span class="cat-tag">${item.cat}</span>
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+      </div>
+      <div class="meta">
+        <div class="item-brand">${item.brand}</div>
+        <div class="item-name">${item.name}</div>
+        <div class="item-price">${won(item.price)}</div>
+      </div>
+    </button>
+  `).join("");
+
+  grid.querySelectorAll(".card").forEach(btn => {
+    btn.addEventListener("click", () => openSheet(btn.dataset.id));
+  });
+}
+
+function openSheet(id) {
+  const item = ITEMS.find(i => i.id === id);
+  if (!item) return;
+  document.getElementById("sheetCat").textContent = `${item.cat} · 판매중`;
+  document.getElementById("sheetImg").src = item.img;
+  document.getElementById("sheetImg").alt = item.name;
+  document.getElementById("sheetBrand").textContent = item.brand;
+  document.getElementById("sheetTitle").textContent = item.name;
+  document.getElementById("sheetPrice").textContent = won(item.price);
+  document.getElementById("sheetMeta").textContent = `번개장터 등록 · ${item.ago} · 상품번호 #${item.id}`;
+
+  const specsEl = document.getElementById("sheetSpecs");
+  specsEl.textContent = "";
+  const specs = [
+    ["상품 상태", item.cond],
+    ["사이즈", item.size],
+    ["배송비", item.ship],
+    ["직거래", item.trade],
+  ].filter(pair => pair[1]);
+  specs.forEach(([label, value]) => {
+    const row = document.createElement("div");
+    const b = document.createElement("b");
+    b.textContent = label;
+    const span = document.createElement("span");
+    span.textContent = value;
+    row.appendChild(b);
+    row.appendChild(span);
+    specsEl.appendChild(row);
+  });
+  specsEl.style.display = specs.length ? "" : "none";
+
+  document.getElementById("sheetDesc").textContent = item.desc || "등록된 상품 설명이 없습니다.";
+
+  document.getElementById("sheetLink").href = item.url;
+  backdrop.classList.add("open");
+  backdrop.setAttribute("aria-hidden", "false");
+}
+
+function closeSheet() {
+  backdrop.classList.remove("open");
+  backdrop.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === btn));
+  render();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  query = e.target.value;
+  render();
+});
+
+document.getElementById("sortSelect").addEventListener("change", e => {
+  sortBy = e.target.value;
+  render();
+});
+
+document.getElementById("closeBtn").addEventListener("click", closeSheet);
+backdrop.addEventListener("click", e => {
+  if (e.target === backdrop) closeSheet();
+});
+
+render();
+</script>
+</body>
+</html>
