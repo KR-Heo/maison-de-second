@@ -690,6 +690,217 @@ footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
   text-shadow: 0 2px 12px rgba(10, 8, 7, 0.6);
   pointer-events: none;
 }
+
+/* ── Concierge sourcing ──────────────────────────────── */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.sourcing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.sourcing-pill:hover, .sourcing-pill:focus-visible { border-color: var(--ink); color: var(--ink); outline: none; }
+
+.sourcing {
+  margin-top: 26px;
+  padding: 26px 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  scroll-margin-top: 14px;
+  text-align: center;
+}
+
+.sourcing-eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+}
+.sourcing-eyebrow::before,
+.sourcing-eyebrow::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.sourcing-title {
+  margin: 10px 0 0;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.sourcing-sub {
+  margin: 8px auto 0;
+  max-width: 400px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sourcing-form {
+  margin: 19px auto 0;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  text-align: left;
+}
+
+.sourcing-field { display: flex; flex-direction: column; gap: 5px; }
+
+.sourcing-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sourcing-label .optional {
+  margin-left: 3px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sourcing-input {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 0 13px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sourcing-input::placeholder { color: var(--muted); opacity: 0.7; }
+.sourcing-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(154, 123, 79, 0.16);
+}
+
+.sourcing-actions {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 560px) {
+  .sourcing-actions { flex-direction: row; }
+}
+
+.sourcing-btn {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+.sourcing-btn:active { transform: scale(0.985); }
+.sourcing-btn.primary { background: var(--ink); color: var(--surface); }
+.sourcing-btn.primary:hover { opacity: 0.92; }
+.sourcing-btn.ghost { background: var(--surface-soft); color: var(--ink); border-color: var(--line); }
+.sourcing-btn.ghost:hover { border-color: var(--accent); }
+
+.sourcing-fallback {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sourcing-fallback[hidden] { display: none; }
+.sourcing-fallback textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 9px 10px;
+  resize: none;
+  outline: none;
+}
+
+.sourcing-note {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty a {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  z-index: 80;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 28px));
+  padding: 11px 16px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(20, 16, 13, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -705,6 +916,7 @@ footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
   <div class="welcome-note" style="flex-direction:column;align-items:flex-start;gap:6px;line-height:1.5;">
     <span style="font-size:12.5px;color:var(--ink);">좋은 물건은 시간이 지나도 가치가 바래지 않습니다. 신뢰와 정직을 바탕으로 한 점 한 점에 책임을 다합니다.</span>
     <span style="font-size:12px;color:var(--muted);"><strong>✔️ 철저한 검수</strong> · <strong>✔️ 솔직한 상태 안내</strong> · <strong>✔️ 합리적인 가격</strong></span>
+    <a class="sourcing-pill" href="#sourcing">찾으시는 명품 요청 →</a>
   </div>
 
   <div class="controls">
@@ -732,12 +944,43 @@ footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
 
   <main class="grid" id="grid"></main>
 
+  <section class="sourcing" id="sourcing" aria-labelledby="sourcingTitle">
+    <p class="sourcing-eyebrow">CONCIERGE SOURCING</p>
+    <h2 class="sourcing-title" id="sourcingTitle">찾으시는 명품이 없으신가요?</h2>
+    <p class="sourcing-sub">원하시는 브랜드·모델·예산을 남겨 주시면, 입고 시 가장 먼저 안내해 드립니다.</p>
+    <form class="sourcing-form" id="sourcingForm" novalidate>
+      <label class="sourcing-field">
+        <span class="sourcing-label">브랜드 / 모델명</span>
+        <input class="sourcing-input" id="sourcingBrand" name="brand" type="text" maxlength="80" autocomplete="off" placeholder="예: 샤넬 미니 플랩백 블랙" required>
+      </label>
+      <label class="sourcing-field">
+        <span class="sourcing-label">희망 예산</span>
+        <input class="sourcing-input" id="sourcingBudget" name="budget" type="text" maxlength="60" autocomplete="off" placeholder="예: 300만 원대">
+      </label>
+      <label class="sourcing-field">
+        <span class="sourcing-label">희망 컨디션 / 참고<span class="optional">선택</span></span>
+        <input class="sourcing-input" id="sourcingNote" name="note" type="text" maxlength="120" autocomplete="off" placeholder="예: 풀세트 선호, S~A+급">
+      </label>
+      <div class="sourcing-actions">
+        <a class="sourcing-btn primary" id="sourcingKakao" href="https://pf.kakao.com/_XbxoDX/chat" target="_blank" rel="noopener">요청 문구 복사 & 카톡 문의</a>
+        <button class="sourcing-btn ghost" id="sourcingCopy" type="button">요청 문구만 복사</button>
+      </div>
+      <p class="sourcing-fallback" id="sourcingFallback" hidden>
+        <span>복사가 자동으로 되지 않았어요. 아래 문구를 길게 눌러 복사해 주세요.</span>
+        <textarea id="sourcingFallbackText" rows="4" readonly aria-label="요청 문구"></textarea>
+      </p>
+      <p class="sourcing-note">별도 수수료 없이 편하게 문의해 주세요. (가품·분쟁 예방을 위해 정식 검수 후 안내드립니다.)</p>
+    </form>
+  </section>
+
   <footer>
     <strong>MAISON DE SECOND · 메종de세컨드</strong><br>
     메종 드 세컨드 엄선 컬렉션 70점 · 정품 검수 완료<br>
     <a href="https://pf.kakao.com/_XbxoDX/chat" target="_blank" rel="noopener">카카오톡 1:1 문의하기 →</a>
   </footer>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="backdrop" id="backdrop" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -830,7 +1073,7 @@ function render() {
   countPill.textContent = `${list.length} / ${ITEMS.length}점`;
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty">조건에 맞는 상품이 없어요.</div>`;
+    grid.innerHTML = `<div class="empty">조건에 맞는 상품이 없어요.<br><a href="#sourcing">찾으시는 명품 요청 남기기 →</a></div>`;
     return;
   }
 
@@ -1061,6 +1304,122 @@ document.getElementById("sortSelect").addEventListener("change", e => {
 document.getElementById("closeBtn").addEventListener("click", closeSheet);
 backdrop.addEventListener("click", e => {
   if (e.target === backdrop) closeSheet();
+});
+
+/* ── Concierge sourcing request ───────────────────────── */
+const sourcingForm = document.getElementById("sourcingForm");
+const sourcingBrand = document.getElementById("sourcingBrand");
+const sourcingBudget = document.getElementById("sourcingBudget");
+const sourcingNote = document.getElementById("sourcingNote");
+const sourcingKakao = document.getElementById("sourcingKakao");
+const sourcingCopy = document.getElementById("sourcingCopy");
+const sourcingFallback = document.getElementById("sourcingFallback");
+const sourcingFallbackText = document.getElementById("sourcingFallbackText");
+const toastEl = document.getElementById("toast");
+let toastTimer = 0;
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+}
+
+function buildSourcingMessage() {
+  const brand = sourcingBrand.value.trim();
+  const budget = sourcingBudget.value.trim();
+  const note = sourcingNote.value.trim();
+  if (!brand) return "";
+  return [
+    "[메종 드 세컨드 · 찾는 명품 요청]",
+    `- 브랜드/모델: ${brand}`,
+    `- 희망 예산: ${budget || "미정"}`,
+    `- 컨디션/참고: ${note || "없음"}`,
+  ].join("\n");
+}
+
+function legacyCopyText(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;";
+  document.body.appendChild(ta);
+  let ok = false;
+  try {
+    const isIOS = /ipad|iphone|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      ta.contentEditable = "true";
+      ta.readOnly = false;
+      const range = document.createRange();
+      range.selectNodeContents(ta);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      ta.setSelectionRange(0, 999999);
+    } else {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+    }
+    ok = document.execCommand("copy");
+  } catch (err) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copySourcingMessage(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      /* fall through to legacy copy */
+    }
+  }
+  return legacyCopyText(text);
+}
+
+function showCopyFallback(text) {
+  sourcingFallbackText.value = text;
+  sourcingFallback.hidden = false;
+  sourcingFallbackText.focus();
+  sourcingFallbackText.select();
+}
+
+async function handleSourcingAction() {
+  const msg = buildSourcingMessage();
+  if (!msg) {
+    showToast("브랜드 / 모델명을 입력해 주세요.");
+    sourcingBrand.focus();
+    return;
+  }
+  const ok = await copySourcingMessage(msg);
+  if (ok) {
+    sourcingFallback.hidden = true;
+    showToast("요청 문구를 복사했어요. 카카오톡 1:1 채팅에 붙여넣어 주세요.");
+  } else {
+    showCopyFallback(msg);
+    showToast("복사가 자동으로 되지 않았어요. 아래 문구를 길게 눌러 복사해 주세요.");
+  }
+}
+
+sourcingKakao.addEventListener("click", e => {
+  if (!buildSourcingMessage()) {
+    e.preventDefault();
+    showToast("브랜드 / 모델명을 입력해 주세요.");
+    sourcingBrand.focus();
+    return;
+  }
+  handleSourcingAction();
+});
+
+sourcingCopy.addEventListener("click", () => { handleSourcingAction(); });
+
+sourcingForm.addEventListener("submit", e => {
+  e.preventDefault();
+  sourcingKakao.click();
 });
 
 render();
