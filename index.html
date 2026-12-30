@@ -752,14 +752,16 @@ html { scroll-behavior: smooth; }
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.01em;
+  word-break: keep-all;
 }
 
 .sourcing-sub {
   margin: 8px auto 0;
-  max-width: 400px;
+  max-width: 520px;
   font-size: 13px;
   line-height: 1.6;
   color: var(--muted);
+  word-break: keep-all;
 }
 
 .sourcing-form {
@@ -779,7 +781,7 @@ html { scroll-behavior: smooth; }
   color: var(--ink);
 }
 .sourcing-label .optional {
-  margin-left: 3px;
+  margin-left: 1px;
   font-weight: 500;
   color: var(--muted);
 }
@@ -869,6 +871,7 @@ html { scroll-behavior: smooth; }
   line-height: 1.55;
   color: var(--muted);
   text-align: center;
+  word-break: keep-all;
 }
 
 .empty a {
@@ -958,7 +961,7 @@ html { scroll-behavior: smooth; }
         <input class="sourcing-input" id="sourcingBudget" name="budget" type="text" maxlength="60" autocomplete="off" placeholder="예: 300만 원대">
       </label>
       <label class="sourcing-field">
-        <span class="sourcing-label">희망 컨디션 / 참고<span class="optional">선택</span></span>
+        <span class="sourcing-label">희망 컨디션 / 참고 <span class="optional">선택</span></span>
         <input class="sourcing-input" id="sourcingNote" name="note" type="text" maxlength="120" autocomplete="off" placeholder="예: 풀세트 선호, S~A+급">
       </label>
       <div class="sourcing-actions">
